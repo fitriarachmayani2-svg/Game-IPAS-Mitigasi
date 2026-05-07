@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Siaga Bencana - Fitri @SMKN9Pdg</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Menambahkan gambar background */
+            background-image: url('https://i.imgur.com/P8mggOp.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        /* Overlay gelap agar background tidak terlalu terang */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4); /* Overlay semi-transparan */
+            z-index: -1;
+        }
+
+        .option-btn {
+            transition: all 0.2s;
+        }
+
+        .option-btn:active {
+            transform: scale(0.95);
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://github.com/fitriarachmayani2-svg/Lagu-game/raw/refs/heads/main/Lessons_on_the_Glass.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="game-container" class="glass-morphism rounded-3xl shadow-2xl overflow-hidden w-full max-w-xl border-4 border-blue-600 relative flex flex-col min-h-[600px]">
+        
+        <!-- Dashboard / Stats Bar -->
+        <div id="dashboard" class="hidden bg-blue-600/90 p-4 text-white">
+            <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="text-xs opacity-90">
+                    <p id="display-name" class="font-bold truncate">Nama: -</p>
+                    <p id="display-class" class="font-bold">Kelas: -</p>
+                </div>
+                <div class="text-right flex flex-col items-end">
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs uppercase font-bold text-blue-200">Waktu:</span>
+                        <span id="timer-display" class="bg-blue-900 px-3 py-0.5 rounded-lg font-mono font-bold text-lg min-w-[40px] text-center">15</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center bg-blue-800/50 p-2 rounded-xl">
+                <div id="score-display" class="font-bold">⭐ Skor: 0</div>
+                <div id="health-display" class="flex gap-1 text-xl">❤️ ❤️ ❤️</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progress-container" class="hidden w-full bg-gray-200 h-2">
+            <div id="progress-bar" class="bg-yellow-400 h-2 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Music Toggle -->
+        <button id="music-toggle" onclick="toggleMusic()" class="absolute top-20 right-4 z-10 bg-black/20 hover:bg-black/40 p-2 rounded-full text-xl hidden">
+            🔊
+        </button>
+
+        <!-- Main Content Area -->
+        <div id="screen-content" class="p-8 text-center flex-grow flex flex-col justify-center">
+            <!-- Start Screen -->
+            <div id="start-screen" class="animate-fade-in">
+                <div class="mb-4 text-7xl drop-shadow-lg">🌍🆘</div>
+                <h1 class="text-3xl font-extrabold text-blue-900 mb-2 leading-tight">Misi Siaga Bencana</h1>
+                <p class="text-gray-600 text-sm mb-8 font-medium bg-blue-50/50 py-1 rounded-full">Media Pembelajaran Mitigasi Bencana Kelas X SMK</p>
+                
+                <div class="flex flex-col gap-4">
+                    <button onclick="showTujuan()" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold py-4 rounded-2xl transition-all border-b-4 border-blue-200">
+                        🎯 Tujuan Pembelajaran
+                    </button>
+                    <button onclick="showIdentityForm()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-2xl shadow-lg transition-all text-xl border-b-4 border-orange-700">
+                        🎮 Mainkan Game!
+                    </button>
+                </div>
+                
+                <p class="mt-10 text-xs text-gray-500 font-semibold tracking-widest uppercase">
+                    &copy; 2024 Fitri @SMKN9Pdg
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer Info -->
+        <div id="mini-footer" class="p-4 text-center border-t border-gray-100 bg-white/80">
+            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Fitri @SMKN9Pdg - SMKN 9 Padang</p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                scenario: "Gempa bumi kuat terjadi saat kamu berada di dalam kelas di lantai 2 sekolah.",
+                image: "🏫",
+                options: [
+                    { text: "Lari secepatnya turun tangga", correct: false, feedback: "Tangga bisa runtuh dan kamu bisa jatuh karena guncangan kuat!" },
+                    { text: "Berlindung di bawah meja yang kokoh", correct: true, feedback: "Tepat! Lindungi kepala dari jatuhan benda (Drop, Cover, Hold on)." },
+                    { text: "Berdiri di dekat jendela kaca untuk melihat", correct: false, feedback: "Bahaya! Kaca bisa pecah berkeping-keping dan melukaimu." }
+                ],
+                time: 15
+            },
+            {
+                scenario: "Air sungai mulai meluap dan masuk ke halaman rumah. Apa langkah pertama yang paling krusial?",
+                image: "🌊",
+                options: [
+                    { text: "Mematikan aliran listrik di panel utama", correct: true, feedback: "Benar! Sengatan listrik di air banjir adalah penyebab kematian utama." },
+                    { text: "Menunggu air sampai masuk ke dalam rumah", correct: false, feedback: "Terlambat! Kamu harus segera bertindak sebelum air meninggi." },
+                    { text: "Mencari dokumen berharga di lantai satu", correct: false, feedback: "Prioritaskan keselamatan nyawa dan aliran listrik terlebih dahulu." }
+                ],
+                time: 15
+            },
+            {
+                scenario: "Kamu melihat asap tebal muncul dari hutan di belakang perkampungan.",
+                image: "🔥",
+                options: [
+                    { text: "Mendekat untuk mendokumentasikan", correct: false, feedback: "Api hutan sangat cepat menyebar mengikuti arah angin!" },
+                    { text: "Memakai masker dan lapor pihak berwajib", correct: true, feedback: "Betul! Lindungi pernapasan dari asap dan beri info ke petugas." },
+                    { text: "Diam saja menunggu instruksi RT", correct: false, feedback: "Dalam keadaan darurat, kewaspadaan dini sangat diperlukan." }
+                ],
+                time: 15
+            },
+            {
+                scenario: "Gempa besar baru saja berhenti, kamu berada di tepi pantai. Air laut tiba-tiba surut jauh.",
+                image: "🏖️",
+                options: [
+                    { text: "Segera lari ke tempat yang lebih tinggi", correct: true, feedback: "Tepat! Air surut mendadak adalah tanda pasti Tsunami datang." },
+                    { text: "Melihat ikan-ikan yang terdampar di pasir", correct: false, feedback: "Sangat berbahaya! Tsunami akan datang dalam hitungan menit." },
+                    { text: "Menunggu pengumuman resmi lewat SMS", correct: false, feedback: "Jangan tunggu SMS jika tanda alam (air surut) sudah terlihat!" }
+                ],
+                time: 15
+            },
+            {
+                scenario: "Di sekolah terdapat jalur evakuasi. Apa fungsi utama jalur tersebut?",
+                image: "🏃‍♂️",
+                options: [
+                    { text: "Tempat berkumpul saat jam istirahat", correct: false, feedback: "Bukan, itu mengganggu fungsi utama jalur keselamatan." },
+                    { text: "Jalan tercepat menuju titik kumpul aman", correct: true, feedback: "Benar! Jalur ini dirancang bebas hambatan untuk keadaan darurat." },
+                    { text: "Hanya untuk pajangan akreditasi sekolah", correct: false, feedback: "Salah! Jalur evakuasi adalah sarana keselamatan yang vital." }
+                ],
+                time: 15
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let health = 3;
+        let timer;
+        let timeLeft;
+        let isMusicPlaying = false;
+        let studentData = { name: "", class: "" };
+
+        const screenContent = document.getElementById('screen-content');
+        const dashboard = document.getElementById('dashboard');
+        const progressContainer = document.getElementById('progress-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const healthDisplay = document.getElementById('health-display');
+        const timerDisplay = document.getElementById('timer-display');
+        const progressBar = document.getElementById('progress-bar');
+        const gameContainer = document.getElementById('game-container');
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicBtn.innerText = "🔇";
+            } else {
+                bgMusic.play();
+                musicBtn.innerText = "🔊";
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        function showTujuan() {
+            screenContent.innerHTML = `
+                <div class="text-left animate-fade-in h-full flex flex-col">
+                    <h2 class="text-xl font-extrabold text-blue-900 mb-4 flex items-center gap-2">
+                        <span>🎯</span> Tujuan Pembelajaran
+                    </h2>
+                    <div class="bg-white/80 p-5 rounded-2xl border-2 border-blue-100 flex-grow mb-6 overflow-y-auto shadow-inner">
+                        <ul class="text-sm text-blue-900 space-y-3 font-medium">
+                            <li class="flex gap-2"><span>✅</span> Siswa mampu mengidentifikasi jenis-jenis bencana alam di Indonesia.</li>
+                            <li class="flex gap-2"><span>✅</span> Siswa memahami langkah pencegahan (mitigasi) saat terjadi bencana.</li>
+                            <li class="flex gap-2"><span>✅</span> Siswa dapat mengambil keputusan cepat dan tepat dalam kondisi darurat.</li>
+                            <li class="flex gap-2"><span>✅</span> Membangun budaya siaga bencana di lingkungan sekolah dan rumah.</li>
+                        </ul>
+                    </div>
+                    <button onclick="location.reload()" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl shadow-md border-b-4 border-blue-800">
+                        Kembali ke Menu
+                    </button>
+                </div>
+            `;
+        }
+
+        function showIdentityForm() {
+            screenContent.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="mb-4 text-5xl">📝</div>
+                    <h2 class="text-xl font-extrabold text-blue-900 mb-2">Identitas Relawan</h2>
+                    <p class="text-gray-500 text-xs mb-6 uppercase tracking-wider font-bold">Latihan Soal Mitigasi</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <input type="text" id="input-name" placeholder="Nama Lengkap" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 outline-none transition-all font-semibold bg-white/80">
+                        <input type="text" id="input-class" placeholder="Kelas (Contoh: X TJKT 1)" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 outline-none transition-all font-semibold bg-white/80">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="location.reload()" class="flex-1 bg-gray-100 text-gray-500 font-bold py-4 rounded-xl border-b-4 border-gray-300">Batal</button>
+                        <button onclick="validateAndStart()" class="flex-[2] bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all border-b-4 border-blue-800">
+                            Mulai Game
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function validateAndStart() {
+            const name = document.getElementById('input-name').value;
+            const className = document.getElementById('input-class').value;
+
+            if (name.trim() === "" || className.trim() === "") {
+                const btn = event.target;
+                const originalText = btn.innerText;
+                btn.innerText = "Isi Dulu Ya!";
+                setTimeout(() => btn.innerText = originalText, 2000);
+                return;
+            }
+
+            studentData.name = name;
+            studentData.class = className;
+            
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+            }).catch(e => console.log("Interaction needed for music"));
+
+            startGame();
+        }
+
+        function startGame() {
+            currentQuestion = 0;
+            score = 0;
+            health = 3;
+            
+            document.getElementById('display-name').innerText = `Nama: ${studentData.name}`;
+            document.getElementById('display-class').innerText = `Kelas: ${studentData.class}`;
+            dashboard.classList.remove('hidden');
+            progressContainer.classList.remove('hidden');
+            musicBtn.classList.remove('hidden');
+            document.getElementById('mini-footer').classList.add('hidden');
+            
+            updateStats();
+            showQuestion();
+        }
+
+        function startTimer(seconds) {
+            clearInterval(timer);
+            timeLeft = seconds;
+            timerDisplay.innerText = timeLeft;
+            timerDisplay.classList.remove('bg-red-600', 'animate-pulse');
+            timerDisplay.classList.add('bg-blue-900');
+
+            timer = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = timeLeft;
+                
+                if (timeLeft <= 5) {
+                    timerDisplay.classList.remove('bg-blue-900');
+                    timerDisplay.classList.add('bg-red-600', 'animate-pulse');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            health--;
+            gameContainer.classList.add('shake');
+            setTimeout(() => gameContainer.classList.remove('shake'), 500);
+            updateStats();
+            showFeedback(false, "Waktu habis! Dalam situasi darurat, kecepatan mengambil keputusan sangat vital.");
+        }
+
+        function updateStats() {
+            scoreDisplay.innerText = `⭐ Skor: ${score}`;
+            let hearts = "";
+            for(let i=0; i<3; i++) {
+                hearts += i < health ? "❤️" : "🖤";
+            }
+            healthDisplay.innerText = hearts;
+            
+            let progress = (currentQuestion / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= questions.length) {
+                showEndScreen(true);
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            startTimer(q.time);
+
+            screenContent.innerHTML = `
+                <div class="mb-4 text-7xl animate-bounce drop-shadow-md">${q.image}</div>
+                <h2 class="text-lg font-bold text-gray-800 mb-6 leading-relaxed">${q.scenario}</h2>
+                <div class="flex flex-col gap-3">
+                    ${q.options.map((opt, index) => `
+                        <button onclick="checkAnswer(${index})" class="option-btn bg-white/90 border-2 border-gray-100 hover:border-blue-500 hover:bg-blue-50 p-4 rounded-2xl text-left text-sm font-bold text-gray-700 shadow-sm transition-all flex items-start gap-3">
+                            <span class="bg-blue-100 text-blue-600 w-6 h-6 flex items-center justify-center rounded-full text-xs shrink-0">${String.fromCharCode(65 + index)}</span>
+                            <span>${opt.text}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkAnswer(index) {
+            clearInterval(timer);
+            const q = questions[currentQuestion];
+            const opt = q.options[index];
+
+            if (opt.correct) {
+                const timeBonus = Math.floor(timeLeft / 2);
+                score += (20 + timeBonus);
+                showFeedback(true, opt.feedback);
+            } else {
+                health--;
+                gameContainer.classList.add('shake');
+                setTimeout(() => gameContainer.classList.remove('shake'), 500);
+                showFeedback(false, opt.feedback);
+            }
+            updateStats();
+        }
+
+        function showFeedback(isCorrect, message) {
+            screenContent.innerHTML = `
+                <div class="mb-4 text-7xl">${isCorrect ? '🌟' : '⚠️'}</div>
+                <h2 class="text-2xl font-extrabold ${isCorrect ? 'text-green-600' : 'text-red-600'} mb-2">
+                    ${isCorrect ? 'JAWABAN BENAR!' : 'KURANG TEPAT'}
+                </h2>
+                <div class="bg-white/80 p-4 rounded-2xl mb-8 border-2 border-gray-100 shadow-sm">
+                    <p class="text-gray-700 font-bold text-sm italic leading-relaxed">"${message}"</p>
+                </div>
+                <button onclick="${health <= 0 ? 'showEndScreen(false)' : 'nextQuestion()'}" class="w-full bg-blue-600 text-white font-extrabold py-4 rounded-xl shadow-lg hover:bg-blue-700 transition-all border-b-4 border-blue-800">
+                    ${health <= 0 ? 'LIHAT HASIL' : 'MISI SELANJUTNYA ➔'}
+                </button>
+            `;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function showEndScreen(isWin) {
+            clearInterval(timer);
+            progressBar.style.width = `100%`;
+            dashboard.classList.add('hidden');
+            
+            let message = isWin ? `Selamat ${studentData.name}, kamu resmi menjadi Duta Siaga Bencana SMK!` : `Jangan putus asa ${studentData.name}, ayo pelajari kembali materi agar lebih siap menghadapi tantangan!`;
+            let icon = isWin ? "🏅" : "📖";
+            
+            screenContent.innerHTML = `
+                <div class="text-7xl mb-4 animate-bounce drop-shadow-lg">${icon}</div>
+                <h2 class="text-2xl font-extrabold text-blue-900 mb-1 leading-tight">Simulasi Selesai!</h2>
+                <p class="text-blue-600 font-bold mb-6">${studentData.name} | ${studentData.class}</p>
+                
+                <div class="bg-white/90 rounded-3xl p-8 mb-6 border-4 border-blue-100 relative shadow-xl">
+                    <p class="text-blue-400 text-[10px] uppercase font-black tracking-widest mb-1">Total Poin Mitigasi</p>
+                    <div class="text-7xl font-black text-blue-600">${score}</div>
+                </div>
+
+                <p class="text-sm text-gray-700 mb-8 px-4 font-medium leading-relaxed bg-white/50 py-2 rounded-xl">"${message}"</p>
+                
+                <div class="space-y-3">
+                    <button onclick="location.reload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-xl transition-all border-b-4 border-blue-800">
+                        Main Lagi
+                    </button>
+                </div>
+
+                <p class="mt-10 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">
+                    Fitri @SMKN9Pdg
+                </p>
+            `;
+        }
+    </script>
+</body>
+</html>
